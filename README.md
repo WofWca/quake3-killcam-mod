@@ -38,3 +38,9 @@ so I would say we are clear on copyright violations.
 
 - Thanks to @zturtleman for pioneering the split-screen mode in the [Spearmint mod](https://github.com/clover-moe/spearmint) (or [mint-arena](https://github.com/clover-moe/mint-arena) rather?), which showed how things like this can be implemeted.
 - [wolfcamql: quakelive/quake3 demo player](https://github.com/brugal/wolfcamql): see `cg_autoChaseMissile`.
+
+## Mods that integrate this mod
+
+- [OSP2-BE](https://github.com/scoqx/OSP2-BE/blob/3c9fa7bfe18650bce5e267bfc79e911423a4ae7c/code/cgame/cg_killcam.c)
+  Significantly rewritten, but this mod was taken as a reference
+  for that implementation.
