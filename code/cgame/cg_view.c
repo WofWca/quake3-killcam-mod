@@ -732,7 +732,20 @@ static qboolean CG_KillcamCalcMissileView( void ) {
 	missile = &cg_entities[missileNum];
 	if ( cg.time >= CG_KillcamMissileExplodeTime() ||
 		!missile->currentValid ||
-		missile->currentState.eType != ET_MISSILE )
+		missile->currentState.eType != ET_MISSILE ||
+		// `CG_CalcEntityLerpPositions` for a missile does
+		// `BG_EvaluateTrajectory`, which doesn't account for the fact that
+		// the missile might be exploded (and therefore stopped)
+		// in its `nextState`.
+		// This means that its `lerpOrigin` might end up inside a wall.
+		// Let's stop chasing the missile if we know
+		// that it will explode in the next snap.
+		// "exploded in the next snap" should rather be read as
+		// "exploded somewhere between the current and the next snap".
+		//
+		// An more correct alternative would be to continue
+		// and instead just clip the missile origin to the wall.
+		( missile->interpolate && missile->nextState.eType != ET_MISSILE ) )
 	{
 		// There is no missile to chase (anymore). What's displayed is
 		// decided by the entity's state and not by the explosion time
