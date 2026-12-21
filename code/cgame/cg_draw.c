@@ -2669,8 +2669,22 @@ static void CG_Draw2D( stereoFrame_t stereoFrame )
 		CG_DrawWarmup();
 	}
 
+	if ( cg_contextNum == CG_CONTEXT_KILLCAM ) {
+		qboolean showing = qfalse;
+		// Only show if Tab (`+scores`) is held, don't force-show on death.
+		if ( cg_contexts[CG_CONTEXT_LIVE].state.showScores ) {
+			// Show the live scores, firstly because showing outdated scores
+			// doesn't make much sense, secondly because they're not set
+			// in the killcam context.
+			CG_SetContext( CG_CONTEXT_LIVE );
+			showing = CG_DrawScoreboard();
+			CG_SetContext( CG_CONTEXT_KILLCAM );
+		}
+		cg.scoreBoardShowing = showing;
+	} else {
+		cg.scoreBoardShowing = CG_DrawScoreboard();
+	}
 	// don't draw center string if scoreboard is up
-	cg.scoreBoardShowing = CG_DrawScoreboard();
 	if ( !cg.scoreBoardShowing ) {
 		CG_DrawCenterString();
 	}
